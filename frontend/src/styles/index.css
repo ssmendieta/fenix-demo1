@@ -1,0 +1,722 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crema: #fefbf6;
+  --color-crema-tono: #f4f1ea;
+  --color-negro: #1c1c1c;
+  --color-naranja: #ff5402;
+  --color-naranja-hover: #ff9700;
+  --color-peligro: #dc2626;
+  --color-peligro-texto: #b91c1c;
+  --color-amarillo: #ffc200;
+  --color-blanco: #ffffff;
+  --color-linea: rgb(28 28 28 / 0.15);
+  --color-crema-vidrio: rgb(254 251 246 / 0.88);
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-btn: 12px;
+  --radius-card: 16px;
+  --radius-panel: 32px;
+
+  --shadow-soft: 0 3px 10px rgb(28 28 28 / 0.10);
+  --shadow-lift: 0 12px 30px rgb(28 28 28 / 0.16);
+
+  /* Panel admin. Crema, negro, naranja, amarillo y línea al 15 % se reutilizan. */
+  --color-texto-secundario: rgb(28 28 28 / 0.62);
+  --color-placeholder: rgb(28 28 28 / 0.5);
+  --color-velo: rgb(28 28 28 / 0.42);
+  --radius-admin: 20px;
+  --radius-admin-control: var(--radius-card);
+  --radius-pill: 9999px;
+  --size-control-admin: 48px;
+  --size-boton-admin: 42px;
+  --size-modal-admin: 640px;
+  --size-modal-exportar: 480px;
+  --spacing-safe-exportar: 34px;
+  --size-switch-ancho: 44px;
+  --size-switch-alto: 26px;
+  --size-switch-perilla: 20px;
+  --shadow-modal-admin: 0 24px 60px -8px rgb(0 0 0 / 0.18);
+  --shadow-panel-admin: 0 8px 10px -6px rgb(0 0 0 / 0.1), 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --shadow-desplegable-admin: 0 4px 24px rgb(0 0 0 / 0.08);
+  --radius-opcion-admin: 10px;
+  --size-opcion-admin: 40px;
+  --size-menu-anio: 176px;
+  --size-menu-mes: 288px;
+
+  /* Medidas del panel tomadas de Figma (Animales, Registrar animal, Resumen). */
+  --spacing-chip-admin: 14px;
+  --spacing-chip-admin-y: 5px;
+  --spacing-switch-inset: 3px;
+  --spacing-fila-admin: 56px;
+  --spacing-encabezado-tabla: 40px;
+  --spacing-dato-admin: 46px;
+  --spacing-inicial: 32px;
+  --spacing-foto-detalle: 120px;
+  --spacing-zona-foto: 72px;
+  --spacing-panel-detalle: 380px;
+  /* Admin — Contenido del sitio (nodo 583:373). */
+  --spacing-lista-bloques: 264px;
+  --spacing-canal-nombre: 150px;
+  --spacing-canal-texto: 280px;
+  --spacing-miniatura-contenido: 168px;
+  --size-miniatura-contenido: 104px;
+  /* Secciones móvil (nodo 616:426 y 616:445). */
+  --spacing-miniatura-contenido-movil: 112px;
+  --size-miniatura-contenido-movil: 76px;
+  /* Historias destacadas, escritorio (nodo 604:436). */
+  --spacing-col-orden-historia: 112px;
+  --spacing-col-foto-historia: 96px;
+  --spacing-col-fecha-historia: 140px;
+  --spacing-col-estado-historia: 140px;
+  --spacing-col-acciones-historia: 168px;
+  --size-fila-historia: 84px;
+  --size-reordenar-historia: 32px;
+  --size-foto-historia-ancho: 64px;
+  --size-foto-historia-alto: 48px;
+  --spacing-aviso-historia-x: 18px;
+  --spacing-aviso-historia-y: 14px;
+  --size-texto-historia: 240px;
+  --size-previa-contenido-movil: 110px;
+  --spacing-area-contenido-movil: 120px;
+  --spacing-lienzo-admin: 1328px;
+  --spacing-pagina-admin: 56px;
+  --spacing-col-nombre: 200px;
+  --spacing-col-corta: 100px;
+  --spacing-col-estado: 190px;
+  --spacing-col-adoptante: 210px;
+  --spacing-direccion: 200px;
+  --spacing-campo-corto: 283px;
+
+  /* Cabecera del panel (Admin — Campañas, nav 228:255). */
+  --breakpoint-tablet: 48rem;
+  --breakpoint-escritorio: 80rem;
+  --spacing-pagina-admin-compacto: 24px;
+  --spacing-nav-admin: 16px;
+  --spacing-marca-admin: 12px;
+  --spacing-tabs-admin: 8px;
+  --spacing-tab-x-admin: 16px;
+  --spacing-tab-y-admin: 7px;
+  --spacing-cuenta-admin: 16px;
+  --spacing-bloque-admin: 40px;
+  --spacing-bloque-gap-admin: 28px;
+  --size-marca-admin: 40px;
+  --size-icono-marca-admin: 22px;
+  --size-toque-admin: 44px;
+  --size-panel-vacio-admin: 320px;
+
+  /* Admin — Campañas y modal Nueva campaña. */
+  --spacing-titulo-pagina-admin: 6px;
+  --spacing-col-campana: 250px;
+  --spacing-col-fecha-admin: 120px;
+  --spacing-col-contador: 108px;
+  --spacing-col-total-admin: 98px;
+  --spacing-foto-campana: 124px;
+  --spacing-miniatura-campana: 56px;
+  --spacing-fecha-campo: 200px;
+  --spacing-area-admin: 96px;
+  --spacing-agregar-foto: 190px;
+  --spacing-mosaico-foto: 96px;
+  --spacing-quitar-foto: 26px;
+
+  /* Admin — Resumen: gráfica de barras (nodo 271:550). */
+  --spacing-grafica-admin: 303px;
+  --spacing-barra-admin: 22px;
+  --spacing-barra-max-admin: 184px;
+  --spacing-barra-cero-admin: 4px;
+  --spacing-entre-barras: 5px;
+  --spacing-leyenda-admin: 18px;
+  --radius-barra-admin: 7px;
+  --radius-barra-cero: 2px;
+
+  /* Admin móvil (<768 px). Cabecera y barra: Campañas móvil. Contenido: Resumen móvil. */
+  --spacing-nav-movil-x: 16px;
+  --spacing-nav-movil-y: 8px;
+  --size-nav-movil: 56px;
+  --spacing-pagina-admin-movil: 16px;
+  --spacing-contenido-movil-y: 20px;
+  --spacing-bloque-movil: 20px;
+  --spacing-kpi-movil: 16px;
+  --spacing-kpi-gap-movil: 12px;
+  --spacing-kpi-interno: 6px;
+  --spacing-card-movil: 20px;
+  --spacing-card-gap-movil: 16px;
+  --spacing-cabecera-movil: 10px;
+  --spacing-grafica-movil: 176px;
+  --spacing-barra-movil: 16px;
+  --spacing-barra-max-movil: 64px;
+  --spacing-entre-barras-movil: 3px;
+  --spacing-mes-movil: 54px;
+  --spacing-mes-activo-x: 4px;
+  --spacing-mes-activo-y: 8px;
+  --radius-barra-movil: 6px;
+  --radius-mes-activo: 14px;
+  --shadow-kpi-admin: 0 2px 8px rgb(28 28 28 / 0.06);
+  --shadow-menu-admin: 0 8px 28px rgb(0 0 0 / 0.16);
+  --spacing-menu-avatar: 240px;
+  --spacing-menu-avatar-y: 8px;
+  --spacing-barra-inferior-x: 8px;
+  --spacing-barra-inferior-pt: 8px;
+  --spacing-barra-inferior-pb: 34px;
+  --spacing-tabs-movil: 8px;
+  --spacing-tab-gap: 4px;
+  --size-tab-indicador-x: 60px;
+  --size-tab-indicador-y: 32px;
+  --size-icono-tab: 22px;
+  --spacing-contenido-bajo-barra: 108px;
+  --spacing-pista: 6px;
+  --size-pista: 14px;
+  --shadow-tarjeta-movil: 0 3px 10px rgb(28 28 28 / 0.07);
+  --shadow-fab-admin: 0 8px 20px rgb(28 28 28 / 0.22);
+  --spacing-fab-sobre-barra: 92px;
+  --spacing-libre-fab: 88px;
+  --spacing-mini-movil: 72px;
+  --spacing-resumen-movil: 68px;
+  --radius-resumen-movil: 20px;
+
+  /* Admin — Donaciones (nodo 553:244). */
+  --spacing-qr-formulario: 112px;
+  --spacing-hueco-qr: 202px;
+  --radius-vista-donar: 24px;
+  --border-hueco-qr: 1.5px;
+}
+
+@utility t-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 4vw + 1.25rem, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@utility t-section {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 3.5vw + 1rem, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@utility t-stat-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+@utility t-stat {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility t-heading-lg {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@utility t-heading-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.8vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+@utility t-heading-card {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+@utility t-body-lg {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.1875rem;
+  line-height: 1.58;
+}
+
+@utility t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@utility t-body-strong {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@utility t-small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@utility t-nav {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@utility t-button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@utility t-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+@utility t-barra {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: normal;
+}
+
+@utility t-chip {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: normal;
+}
+
+@utility t-control {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: normal;
+}
+
+@utility t-fila {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: normal;
+}
+
+@utility t-fila-nombre {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: normal;
+}
+
+@utility t-inicial {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: normal;
+}
+
+/** Inicial del círculo en Animales móvil (nodo 470:226): Atkinson Medium 17 px. */
+@utility t-inicial-movil {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: normal;
+}
+
+/** Nombre de la tarjeta en Animales móvil (nodo 470:235): Atkinson Regular 17 px. */
+@utility t-nombre-movil {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: normal;
+}
+
+/** Cifra naranja del resumen de Animales móvil (nodo 470:218): 28 px, tracking −2.5 px. */
+@utility t-resumen-movil {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: normal;
+  letter-spacing: -0.089em;
+}
+
+@utility t-foto {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: normal;
+}
+
+@utility t-detalle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: normal;
+  letter-spacing: -0.02em;
+}
+
+@utility t-modal-titulo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: normal;
+  letter-spacing: -0.054em;
+}
+
+@utility t-kpi {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.25rem;
+  line-height: normal;
+  letter-spacing: -0.048em;
+}
+
+@utility t-cifra-barra {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: normal;
+  letter-spacing: -0.05em;
+}
+
+@utility t-marca {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: normal;
+  letter-spacing: -0.02em;
+}
+
+@utility t-marca-sub {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  line-height: normal;
+  letter-spacing: 0.08em;
+}
+
+@utility t-avatar {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: normal;
+}
+
+@utility t-pantalla-movil {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: normal;
+}
+
+@utility t-total-tarjeta {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: normal;
+  letter-spacing: -0.078em;
+}
+
+@utility t-pagina-movil {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: normal;
+  letter-spacing: -0.025em;
+}
+
+@utility t-kpi-movil {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: normal;
+  letter-spacing: -0.0625em;
+}
+
+@utility t-cifra-movil {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: normal;
+  letter-spacing: -0.083em;
+}
+
+@utility t-tab {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: normal;
+}
+
+@utility t-tab-activa {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: normal;
+}
+
+@utility t-nota {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: normal;
+}
+
+@utility t-pagina {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.75rem;
+  line-height: normal;
+  letter-spacing: -0.025em;
+}
+
+@utility t-subtitulo {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: normal;
+}
+
+@utility t-total {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: normal;
+  letter-spacing: -0.01em;
+}
+
+@utility t-total-detalle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: normal;
+  letter-spacing: -0.01em;
+}
+
+/** Título de bloque en Donaciones (nodo 553:413): 22 px, tracking −1.5 px. */
+@utility t-cuenta {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: normal;
+  letter-spacing: -0.068em;
+}
+
+/** Título de sección en Donaciones móvil (nodo 566:379): 20 px, tracking −1.5 px. */
+@utility t-seccion-movil {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: normal;
+  letter-spacing: -0.075em;
+}
+
+/** Título de fila en Historias (nodo 604:563): Atkinson SemiBold 15 px. */
+@utility t-historia-fila {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: normal;
+}
+
+@utility t-total-vivo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: normal;
+  letter-spacing: -0.046875em;
+}
+
+body {
+  background-color: var(--color-crema);
+  color: var(--color-negro);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: calc(72px + 8px);
+}
+
+@media (min-width: 1280px) {
+  [id] {
+    scroll-margin-top: calc(88px + 8px);
+  }
+}
+
+/* Animales: tabla y detalle en fila cuando el lienzo mide al menos 1100px. */
+@custom-variant lienzo-fila (@container lienzo (width >= 68.75rem));
+/* Columnas que dejan de caber en la tabla de Animales. */
+@custom-variant tabla-media (@container tabla (width < 56.25rem));
+@custom-variant tabla-corta (@container tabla (width < 45rem));
+
+/* Tira de fotos al desplegar una campaña en móvil: sangra hasta el borde de la tarjeta
+   y el scroll empieza y termina con el mismo margen. */
+.tira-fotos-campana {
+  display: flex;
+  gap: var(--spacing-tabs-movil);
+  min-width: 0;
+  margin-inline: calc(-1 * var(--spacing-pagina-admin-movil));
+  padding-inline: var(--spacing-pagina-admin-movil);
+  scroll-padding-inline: var(--spacing-pagina-admin-movil);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tira-fotos-campana::-webkit-scrollbar {
+  display: none;
+}
+
+.tira-fotos-campana > * {
+  flex: 0 0 auto;
+  width: var(--spacing-mini-movil);
+  height: var(--spacing-mini-movil);
+  scroll-snap-align: start;
+}
+
+/* Con 3 fotos o menos (y el botón de agregar) la tira se encoge un poco
+   para verse completa, sin scroll. */
+.tira-fotos-campana[data-ajusta] {
+  overflow-x: hidden;
+}
+
+.buscador-admin-campo {
+  transition: border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.buscador-admin-campo:focus-within {
+  border-color: var(--color-negro);
+}
+
+.buscador-admin-lupa {
+  opacity: 0.62;
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.buscador-admin-campo:focus-within .buscador-admin-lupa {
+  opacity: 1;
+}
+
+.buscador-admin {
+  outline: none;
+  background-color: transparent;
+}
+
+.buscador-admin:focus,
+.buscador-admin:focus-visible {
+  outline: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.buscador-admin::-webkit-search-cancel-button,
+.buscador-admin::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buscador-admin-lupa {
+    transition: none;
+  }
+}
+
+.tira-fotos-campana[data-ajusta] > * {
+  flex: 1 1 var(--spacing-mini-movil);
+  width: auto;
+  max-width: var(--spacing-mini-movil);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-negro);
+  outline-offset: 3px;
+}
+
+/* HU-19 / RNF-02: foco visible también sobre fondos oscuros */
+.bg-negro:focus-visible,
+.bg-negro :focus-visible {
+  outline-color: var(--color-crema);
+}
+
+@keyframes aviso-exito-entrar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes aviso-exito-salir {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 0.35rem);
+  }
+}
+
+.aviso-exito-entrar {
+  animation-name: aviso-exito-entrar;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.aviso-exito-salir {
+  animation-name: aviso-exito-salir;
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
